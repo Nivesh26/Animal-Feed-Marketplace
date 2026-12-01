@@ -72,16 +72,25 @@ const FAQ = () => {
                                             {faq.question}
                                         </span>
                                         <HiChevronDown
-                                            className={`shrink-0 w-5 h-5 text-gray-400 transition-transform duration-300 ${isOpen ? "rotate-180 text-gray-700" : ""
+                                            className={`shrink-0 w-5 h-5 text-gray-400 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "rotate-180 text-gray-700" : ""
                                                 }`}
                                         />
                                     </button>
 
-                                    {isOpen && (
-                                        <div className="px-6 pb-4 sm:pb-5 pt-1 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-50">
-                                            {faq.answer}
+                                    <div
+                                        aria-hidden={!isOpen}
+                                        className={`grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                                            }`}
+                                    >
+                                        <div className="min-h-0 overflow-hidden">
+                                            <div
+                                                className={`px-6 pb-4 sm:pb-5 pt-1 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-50 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "translate-y-0" : "-translate-y-1"
+                                                    }`}
+                                            >
+                                                {faq.answer}
+                                            </div>
                                         </div>
-                                    )}
+                                    </div>
                                 </div>
                             </Reveal>
                         );

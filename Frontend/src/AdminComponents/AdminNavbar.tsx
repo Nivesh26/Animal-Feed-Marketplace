@@ -106,8 +106,8 @@ const AdminNavbar = () => {
 
         <div className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-gray-50/80 border border-gray-100">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-[#2563a8] text-white text-xs font-bold flex items-center justify-center shrink-0">
-              A
+            <div className="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center overflow-hidden shrink-0 p-1">
+              <img src={Logo} alt="Admin" className="w-full h-full object-contain" />
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold text-gray-900 truncate">Admin</p>

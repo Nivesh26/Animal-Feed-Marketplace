@@ -58,7 +58,7 @@
     "brand": "Blue Buffalo",
     "price": 890,
     "rating": 4.7,
-    "stock": 50,
+    "stock": 0,
     "description": "Grain-free, protein-rich crunchy biscuits packed with real duck and antioxidants for rewarding active dogs.",
     "image": "/src/ProductImage/product-4.jpg",
     "features": [

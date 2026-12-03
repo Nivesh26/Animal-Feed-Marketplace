@@ -1,4 +1,4 @@
-import { useState, useMemo, type FormEvent, type ChangeEvent } from "react";
+import { useState, useMemo, useEffect, type FormEvent, type ChangeEvent } from "react";
 import {
   HiOutlinePlus,
   HiOutlineMagnifyingGlass,
@@ -97,12 +97,12 @@ const getStockBadge = (stock: number) => {
   }
   if (stock <= 25) {
     return {
-      label: `Low (${stock})`,
+      label: "Low Stock",
       classes: "bg-amber-50 text-amber-700 border-amber-200",
     };
   }
   return {
-    label: `In Stock (${stock})`,
+    label: "In Stock",
     classes: "bg-emerald-50 text-emerald-700 border-emerald-200",
   };
 };
@@ -124,6 +124,21 @@ const AdminProduct = () => {
   const [viewPhotoIndex, setViewPhotoIndex] = useState(0);
   const [deletingProduct, setDeletingProduct] = useState<Product | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+
+  const anyModalOpen = formOpen || Boolean(viewingProduct) || Boolean(deletingProduct);
+
+  // Lock background page scroll while any modal is open
+  useEffect(() => {
+    if (!anyModalOpen) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+    };
+  }, [anyModalOpen]);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -426,7 +441,8 @@ const AdminProduct = () => {
                       <th className="py-3.5 px-5">Product</th>
                       <th className="py-3.5 px-4">Animal / Category</th>
                       <th className="py-3.5 px-4">Price</th>
-                      <th className="py-3.5 px-4">Stock</th>
+                      <th className="py-3.5 px-4 text-center">Stock</th>
+                      <th className="py-3.5 px-4">Status</th>
                       <th className="py-3.5 px-4">Rating</th>
                       <th className="py-3.5 px-5 text-right">Actions</th>
                     </tr>
@@ -468,6 +484,10 @@ const AdminProduct = () => {
 
                           <td className="py-3.5 px-4 font-bold text-gray-900 whitespace-nowrap">
                             Rs. {product.price.toLocaleString()}
+                          </td>
+
+                          <td className="py-3.5 px-4 text-center font-semibold text-gray-900 whitespace-nowrap">
+                            {product.stock}
                           </td>
 
                           <td className="py-3.5 px-4 whitespace-nowrap">
@@ -535,7 +555,7 @@ const AdminProduct = () => {
       {/* Add / Edit Product Modal */}
       {formOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4 overscroll-none"
           onClick={() => setFormOpen(false)}
         >
           <div
@@ -557,7 +577,7 @@ const AdminProduct = () => {
             </div>
 
             <form onSubmit={handleSaveProduct}>
-              <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+              <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto overscroll-contain">
                 {formError && (
                   <div className="px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700">
                     {formError}
@@ -822,7 +842,7 @@ const AdminProduct = () => {
       {/* View Product Details Modal */}
       {viewingProduct && (
         <div
-          className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4 overscroll-none"
           onClick={() => setViewingProduct(null)}
         >
           <div
@@ -843,7 +863,7 @@ const AdminProduct = () => {
               </button>
             </div>
 
-            <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+            <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto overscroll-contain">
               {(() => {
                 const photos = getProductImages(viewingProduct);
                 const activePhoto = photos[viewPhotoIndex] || photos[0];
@@ -864,13 +884,23 @@ const AdminProduct = () => {
                         <h3 className="text-base font-bold text-gray-900 mt-1">
                           {viewingProduct.name}
                         </h3>
-                        <div className="flex items-center gap-3 mt-2">
+                        <div className="flex flex-wrap items-center gap-3 mt-2">
                           <span className="text-base font-bold text-gray-900">
                             Rs. {viewingProduct.price.toLocaleString()}
                           </span>
                           <span className="inline-flex items-center gap-1 text-xs font-semibold text-gray-700">
                             <HiStar className="w-4 h-4 text-amber-400 fill-amber-400" />
                             {viewingProduct.rating}
+                          </span>
+                          <span className="text-xs font-semibold text-gray-700">
+                            {viewingProduct.stock} units
+                          </span>
+                          <span
+                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                              getStockBadge(viewingProduct.stock).classes
+                            }`}
+                          >
+                            {getStockBadge(viewingProduct.stock).label}
                           </span>
                         </div>
                       </div>
@@ -949,7 +979,7 @@ const AdminProduct = () => {
       {/* Delete Confirmation Modal */}
       {deletingProduct && (
         <div
-          className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4 overscroll-none"
           onClick={() => setDeletingProduct(null)}
         >
           <div

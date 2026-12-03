@@ -114,14 +114,6 @@ const INITIAL_CUSTOMERS: Customer[] = [
   },
 ];
 
-const getInitials = (name: string) =>
-  name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() || "")
-    .join("");
-
 const AdminCustomers = () => {
   const [customers, setCustomers] = useState<Customer[]>(INITIAL_CUSTOMERS);
   const [searchQuery, setSearchQuery] = useState("");
@@ -207,18 +199,8 @@ const AdminCustomers = () => {
                         key={customer.id}
                         className="hover:bg-gray-50/60 transition-colors"
                       >
-                        <td className="py-3.5 px-5">
-                          <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-full bg-blue-50 text-[#2563a8] border border-blue-100 text-xs font-bold flex items-center justify-center shrink-0">
-                              {getInitials(customer.fullName)}
-                            </div>
-                            <div className="min-w-0">
-                              <p className="font-semibold text-gray-900 truncate">
-                                {customer.fullName}
-                              </p>
-                              <p className="text-[11px] text-gray-400">{customer.id}</p>
-                            </div>
-                          </div>
+                        <td className="py-3.5 px-5 font-semibold text-gray-900 whitespace-nowrap">
+                          {customer.fullName}
                         </td>
 
                         <td className="py-3.5 px-4 text-gray-600 whitespace-nowrap">
@@ -281,17 +263,9 @@ const AdminCustomers = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-blue-50 text-[#2563a8] border border-blue-100 text-xs font-bold flex items-center justify-center">
-                  {getInitials(selectedCustomer.fullName)}
-                </div>
-                <div>
-                  <h2 className="text-sm sm:text-base font-bold text-gray-900">
-                    {selectedCustomer.fullName}
-                  </h2>
-                  <p className="text-[11px] text-gray-400">{selectedCustomer.id}</p>
-                </div>
-              </div>
+              <h2 className="text-sm sm:text-base font-bold text-gray-900">
+                {selectedCustomer.fullName}
+              </h2>
               <button
                 type="button"
                 onClick={() => setSelectedCustomerId(null)}
